@@ -1,0 +1,32 @@
+{
+  "name": "contour",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev": "npm run dev:frontend & npm run dev:backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "build": "npm run build:frontend && npm run build:backend",
+    "lint:frontend": "npm run lint --workspace=frontend"
+  },
+  "devDependencies": {},
+  "description": "Contour - LaTeX Editor with AI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/contour.git"
+  },
+  "keywords": [
+    "latex",
+    "editor",
+    "ai",
+    "pdf"
+  ],
+  "author": "",
+  "license": "ISC"
+}

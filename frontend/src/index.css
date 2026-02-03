@@ -1,0 +1,763 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design Tokens - Contour Design System
+   Tailwind v4 theme configuration
+
+   Aesthetic: Precision Studio
+   Inspired by Figma, Linear, and modern developer tools
+   Clean surfaces, sharp geometry, refined typography
+   ========================================================================== */
+
+@theme {
+  /* Font families - Geist for that modern dev-tool aesthetic */
+  --font-family-display: 'Geist Sans', 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-ui: 'Geist Sans', 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Border radius - sharper, more precise */
+  --radius-sharp: 5px;
+  --radius-xs: 3px;
+
+  /* Font sizes - refined scale */
+  --font-size-2xs: 0.6875rem;
+  --font-size-2xs--line-height: 1rem;
+}
+
+/* ==========================================================================
+   CSS Custom Properties for Light/Dark Theme Support
+   ========================================================================== */
+
+:root {
+  /* Backgrounds - subtle warm undertones */
+  --c-background: #f8f8f8;
+  --c-surface: #ffffff;
+  --c-surface-muted: #f2f2f2;
+  --c-surface-elevated: #ffffff;
+
+  /* Borders - ultra-subtle, structurally present */
+  --c-border: rgba(0, 0, 0, 0.06);
+  --c-border-muted: rgba(0, 0, 0, 0.03);
+  --c-border-strong: rgba(0, 0, 0, 0.12);
+
+  /* Text - precise contrast hierarchy */
+  --c-text: #1a1a1a;
+  --c-text-muted: #6b6b6b;
+  --c-text-subtle: #9a9a9a;
+
+  /* Accent - Figma-inspired electric blue */
+  --c-accent: #0d99ff;
+  --c-accent-strong: #0085eb;
+  --c-accent-muted: rgba(13, 153, 255, 0.08);
+  --c-accent-surface: rgba(13, 153, 255, 0.04);
+
+  /* Semantic - refined palette */
+  --c-danger: #f24822;
+  --c-danger-muted: rgba(242, 72, 34, 0.85);
+  --c-danger-surface: rgba(242, 72, 34, 0.06);
+
+  --c-success: #14ae5c;
+  --c-success-muted: rgba(20, 174, 92, 0.85);
+  --c-success-surface: rgba(20, 174, 92, 0.06);
+
+  --c-warning: #ffb800;
+  --c-warning-surface: rgba(255, 184, 0, 0.08);
+
+  /* Shadows - barely perceptible depth */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-focus: 0 0 0 2px rgba(13, 153, 255, 0.25);
+
+  /* Rendering */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark Theme - rich, deep surfaces with blue undertones like Figma */
+.dark {
+  --c-background: #1e1e1e;
+  --c-surface: #252525;
+  --c-surface-muted: #2c2c2c;
+  --c-surface-elevated: #333333;
+
+  --c-border: rgba(255, 255, 255, 0.06);
+  --c-border-muted: rgba(255, 255, 255, 0.03);
+  --c-border-strong: rgba(255, 255, 255, 0.12);
+
+  --c-text: #f5f5f5;
+  --c-text-muted: #a0a0a0;
+  --c-text-subtle: #6b6b6b;
+
+  --c-accent: #0d99ff;
+  --c-accent-strong: #4cb3ff;
+  --c-accent-muted: rgba(13, 153, 255, 0.15);
+  --c-accent-surface: rgba(13, 153, 255, 0.08);
+
+  --c-danger: #ff6250;
+  --c-danger-muted: rgba(255, 98, 80, 0.85);
+  --c-danger-surface: rgba(255, 98, 80, 0.12);
+
+  --c-success: #1bc47d;
+  --c-success-muted: rgba(27, 196, 125, 0.85);
+  --c-success-surface: rgba(27, 196, 125, 0.12);
+
+  --c-warning: #ffcc00;
+  --c-warning-surface: rgba(255, 204, 0, 0.12);
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.15);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-focus: 0 0 0 2px rgba(13, 153, 255, 0.4);
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text);
+  background-color: var(--c-background);
+  letter-spacing: -0.003em;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Typography - Refined scale with precise weight control
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-display);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--c-text);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 1.75rem; font-weight: 600; }
+h2 { font-size: 1.25rem; font-weight: 500; }
+h3 { font-size: 1rem; font-weight: 500; }
+
+p {
+  margin: 0;
+}
+
+/* Selection styling - exclude Monaco editor */
+:not(.monaco-editor) ::selection,
+:not(.monaco-editor)::selection {
+  background-color: var(--c-accent);
+  color: #ffffff;
+}
+
+/* Monaco editor uses its own selection colors defined in theme */
+.monaco-editor ::selection,
+.monaco-editor::selection {
+  background-color: transparent !important;
+}
+
+/* ==========================================================================
+   Focus States - Crisp, prominent rings
+   ========================================================================== */
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ==========================================================================
+   Scrollbar Styling - Ultra-minimal
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-text-subtle);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-strong) transparent;
+}
+
+/* ==========================================================================
+   Monaco Editor Overrides - Refined code editing experience
+   ========================================================================== */
+
+.monaco-editor {
+  font-family: var(--font-family-mono) !important;
+  font-size: 13px !important;
+}
+
+.monaco-editor,
+.monaco-editor .overflow-guard,
+.monaco-editor-background,
+.monaco-editor .inputarea.ime-input {
+  background-color: var(--c-surface) !important;
+}
+
+/* Line numbers gutter area - ensure uniform background */
+.monaco-editor .margin,
+.monaco-editor .margin-view-overlays,
+.monaco-editor .glyph-margin {
+  background-color: var(--c-surface) !important;
+}
+
+/* DO NOT set background on lines-content or view-lines - it covers selection highlighting */
+
+.monaco-editor .line-numbers {
+  color: var(--c-text-subtle) !important;
+  font-size: 12px !important;
+}
+
+.monaco-editor .current-line ~ .line-numbers {
+  color: var(--c-text-muted) !important;
+}
+
+/* Text selection visibility - ensure selections are always visible */
+.monaco-editor .selected-text {
+  opacity: 1 !important;
+}
+
+/* Make sure selection background is visible */
+.monaco-editor .monaco-editor-background .view-overlays .current-line,
+.monaco-editor .view-overlays .selected-text {
+  opacity: 1 !important;
+}
+
+/* Inline Diff Styles - subtle but clear */
+.monaco-editor .diff-removed-line {
+  background-color: var(--c-danger-surface) !important;
+  text-decoration: line-through;
+  text-decoration-color: var(--c-danger-muted);
+}
+
+.monaco-editor .diff-removed-glyph {
+  background-color: var(--c-danger);
+  width: 3px !important;
+  margin-left: 3px;
+  border-radius: 1px;
+}
+
+.monaco-editor .diff-added-line {
+  background-color: var(--c-success-surface) !important;
+}
+
+.monaco-editor .diff-added-glyph {
+  background-color: var(--c-success);
+  width: 3px !important;
+  margin-left: 3px;
+  border-radius: 1px;
+}
+
+/* View zone styles for added content */
+.diff-added-zone {
+  background: var(--c-success-surface);
+  border-left: 2px solid var(--c-success);
+  padding-left: 50px;
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  line-height: 22px;
+  white-space: pre;
+  color: var(--c-success);
+}
+
+/* ==========================================================================
+   Ghost Text / Inline Suggestions Styles
+   ========================================================================== */
+
+/* Ghost text (inline completion suggestions) */
+.monaco-editor .ghost-text-decoration {
+  opacity: 0.4;
+  color: var(--c-text-subtle) !important;
+}
+
+.monaco-editor .ghost-text-decoration-preview {
+  opacity: 0.4;
+  color: var(--c-text-subtle) !important;
+}
+
+/* Inline suggestion ghost text */
+.monaco-editor .suggest-preview-text {
+  opacity: 0.4;
+  color: var(--c-text-subtle) !important;
+}
+
+/* Ghost text hint styling - very subtle */
+.monaco-editor .ghost-text {
+  opacity: 0.4;
+  color: var(--c-text-subtle) !important;
+}
+
+.monaco-editor .ghost-text-hidden {
+  opacity: 0;
+}
+
+/* Inline completions styling */
+.monaco-editor .inline-completion-text-container {
+  opacity: 0.5;
+}
+
+.monaco-editor .inline-completion {
+  color: var(--c-text-subtle);
+}
+
+/* Dark mode adjustments for ghost text */
+.dark .monaco-editor .ghost-text-decoration,
+.dark .monaco-editor .ghost-text-decoration-preview,
+.dark .monaco-editor .suggest-preview-text,
+.dark .monaco-editor .ghost-text {
+  opacity: 0.35;
+}
+
+.dark .monaco-editor .inline-completion-text-container {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   Utility Classes for Design Tokens
+   ========================================================================== */
+
+/* Backgrounds */
+@utility bg-background {
+  background-color: var(--c-background);
+}
+
+@utility bg-surface {
+  background-color: var(--c-surface);
+}
+
+@utility bg-surface-muted {
+  background-color: var(--c-surface-muted);
+}
+
+@utility bg-surface-elevated {
+  background-color: var(--c-surface-elevated);
+}
+
+@utility bg-accent {
+  background-color: var(--c-accent);
+}
+
+@utility bg-accent-strong {
+  background-color: var(--c-accent-strong);
+}
+
+@utility bg-accent-muted {
+  background-color: var(--c-accent-muted);
+}
+
+@utility bg-accent-surface {
+  background-color: var(--c-accent-surface);
+}
+
+@utility bg-danger {
+  background-color: var(--c-danger);
+}
+
+@utility bg-danger-muted {
+  background-color: var(--c-danger-muted);
+}
+
+@utility bg-danger-surface {
+  background-color: var(--c-danger-surface);
+}
+
+@utility bg-success {
+  background-color: var(--c-success);
+}
+
+@utility bg-success-surface {
+  background-color: var(--c-success-surface);
+}
+
+@utility bg-warning-surface {
+  background-color: var(--c-warning-surface);
+}
+
+/* Text colors */
+@utility text-text {
+  color: var(--c-text);
+}
+
+@utility text-text-muted {
+  color: var(--c-text-muted);
+}
+
+@utility text-text-subtle {
+  color: var(--c-text-subtle);
+}
+
+@utility text-accent {
+  color: var(--c-accent);
+}
+
+@utility text-accent-strong {
+  color: var(--c-accent-strong);
+}
+
+@utility text-danger {
+  color: var(--c-danger);
+}
+
+@utility text-danger-muted {
+  color: var(--c-danger-muted);
+}
+
+@utility text-success {
+  color: var(--c-success);
+}
+
+@utility text-warning {
+  color: var(--c-warning);
+}
+
+/* Borders */
+@utility border-border {
+  border-color: var(--c-border);
+}
+
+@utility border-border-muted {
+  border-color: var(--c-border-muted);
+}
+
+@utility border-border-strong {
+  border-color: var(--c-border-strong);
+}
+
+@utility border-accent {
+  border-color: var(--c-accent);
+}
+
+@utility border-danger {
+  border-color: var(--c-danger);
+}
+
+@utility border-success {
+  border-color: var(--c-success);
+}
+
+/* Shadows */
+@utility shadow-subtle {
+  box-shadow: var(--shadow-subtle);
+}
+
+@utility shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+@utility shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+@utility shadow-focus {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Border radius */
+@utility rounded-sharp {
+  border-radius: var(--radius-sharp);
+}
+
+@utility rounded-xs {
+  border-radius: var(--radius-xs);
+}
+
+/* Typography */
+@utility font-display {
+  font-family: var(--font-family-display);
+}
+
+@utility font-ui {
+  font-family: var(--font-family-ui);
+}
+
+@utility font-mono {
+  font-family: var(--font-family-mono);
+}
+
+@utility text-2xs {
+  font-size: var(--font-size-2xs);
+  line-height: var(--font-size-2xs--line-height);
+}
+
+@utility tracking-tight {
+  letter-spacing: -0.02em;
+}
+
+/* Focus ring */
+@utility ring-accent {
+  --tw-ring-color: var(--c-accent);
+}
+
+/* ==========================================================================
+   Interactive Component Styles
+   ========================================================================== */
+
+/* Subtle hover transition for interactive elements */
+@utility hover-lift {
+  transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+  }
+}
+
+/* Button press effect */
+@utility active-press {
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ==========================================================================
+   Contenteditable Placeholder Styling
+   ========================================================================== */
+
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--c-text-subtle);
+  pointer-events: none;
+  position: absolute;
+}
+
+/* ==========================================================================
+   Chat Markdown Prose Styles
+   ========================================================================== */
+
+.prose-chat {
+  color: var(--c-text);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+.prose-chat > *:first-child {
+  margin-top: 0;
+}
+
+.prose-chat > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-chat .inline-code {
+  background-color: var(--c-surface-muted);
+  color: var(--c-accent);
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+}
+
+.prose-chat ul,
+.prose-chat ol {
+  display: block;
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.prose-chat ul {
+  list-style-type: disc;
+}
+
+.prose-chat ol {
+  list-style-type: decimal;
+}
+
+.prose-chat li {
+  display: list-item;
+  margin-bottom: 0.25rem;
+}
+
+.prose-chat li > p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Code Block Styling
+   ========================================================================== */
+
+.code-block {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.code-block pre {
+  margin: 0 !important;
+  padding: 0.75rem !important;
+  background: var(--c-surface) !important;
+}
+
+.code-block code {
+  font-family: var(--font-family-mono) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* ==========================================================================
+   Pending Changes Bar Styles
+   ========================================================================== */
+
+.pending-bar {
+  animation: slideUp 200ms ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Enhanced Diff Styling
+   ========================================================================== */
+
+.diff-line-added {
+  background-color: var(--c-success-surface);
+  color: var(--c-success);
+  border-left: 2px solid var(--c-success);
+}
+
+.diff-line-removed {
+  background-color: var(--c-danger-surface);
+  color: var(--c-danger);
+  border-left: 2px solid var(--c-danger);
+}
+
+.diff-line-context {
+  color: var(--c-text-muted);
+}
+
+/* Diff gutter styling */
+.diff-gutter {
+  width: 40px;
+  text-align: right;
+  padding-right: 8px;
+  color: var(--c-text-subtle);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  user-select: none;
+}
+
+.diff-gutter-added {
+  color: var(--c-success);
+  background-color: var(--c-success-surface);
+}
+
+.diff-gutter-removed {
+  color: var(--c-danger);
+  background-color: var(--c-danger-surface);
+}
+
+/* ==========================================================================
+   React Diff Viewer Overrides
+   ========================================================================== */
+
+/* Override diff viewer table styles */
+.diff-viewer-wrapper table {
+  font-family: var(--font-family-mono) !important;
+  font-size: 12px !important;
+}
+
+.diff-viewer-wrapper pre {
+  font-family: var(--font-family-mono) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* Ensure diff viewer respects dark mode */
+.dark .diff-viewer-wrapper {
+  --diff-viewer-background: var(--c-surface);
+}
+
+/* ==========================================================================
+   Sidebar Drawer Animations
+   ========================================================================== */
+
+/* Sidebar drawer animation - smooth width transition */
+.sidebar-drawer {
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: width;
+}
+
+/* Content fade and slide in for sidebar panels */
+.sidebar-content {
+  animation: sidebarContentFadeIn 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes sidebarContentFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth resize transitions for editor and PDF preview */
+.editor-pane,
+.pdf-preview-pane {
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: width;
+}
+
+/* Disable transition during manual dragging for instant feedback */
+.editor-pane.dragging,
+.pdf-preview-pane.dragging {
+  transition: none;
+}
